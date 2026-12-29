@@ -27,6 +27,9 @@ def main(argv=None):
     ap.add_argument("--backend",choices=["simulator","usb"],default="simulator")
     ap.add_argument("--port",help="COM port for USB stub, e.g. COM5")
     ap.add_argument("--tokens",type=int,default=16)
+    ap.add_argument("--serve",action="store_true",help="HTTP API server (programmatic use)")
+    ap.add_argument("--serve-host",default="127.0.0.1")
+    ap.add_argument("--serve-port",type=int,default=8765)
     args=ap.parse_args(argv)
     if args.perf:
         print(format_table()); return 0
@@ -49,6 +52,9 @@ def main(argv=None):
         print("synthetic decode demo (tiny model, descriptor programs)")
         print(json.dumps(r,indent=1)); return 0
     backend=SimulatorBackend() if args.backend=="simulator" else USBBackend(args.port)
+    if args.serve:
+        from .server import serve
+        return serve(backend,host=args.serve_host,port=args.serve_port)
     print(f"Piranha chatbot prototype, backend={backend.name}")
     print("Type a prompt, Ctrl-C to exit. Simulator uses a tiny synthetic model;")
     print("output tokens are demonstrator gibberish, not Qwen quality.")
