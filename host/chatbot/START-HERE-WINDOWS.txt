@@ -1,0 +1,26 @@
+PIRANHA CHATBOT - HONEST STATUS (29 Dec 2026)
+=============================================
+This is a PROTOTYPE + SIMULATOR, not a finished chatbot.
+
+- The chat/demo runs a tiny SYNTHETIC model on the CPU simulator.
+  Output is demonstrator gibberish, NOT Qwen quality, NOT real answers.
+- No model file is included and none is downloaded.
+  `--gguf <file> --inspect` only parses a GGUF you supply (target class
+  Qwen2.5-0.5B / 1.5B Q4_K_M) and prints the weight-residency plan.
+- No FPGA board is needed for the simulator. The future hardware path
+  is a Tang Mega 138K over USB with weights resident in its DDR3;
+  that USB/DDR3 path is a stub, UNTESTED on hardware, and
+  `--backend usb` generate raises NotImplementedError by design.
+- Requirements: Python 3.10+ standard library only. Optional pyserial
+  only for the untested USB stub. No GPU, no account, no network.
+- Tokenizer is byte fallback, not Qwen BPE yet.
+
+WINDOWS
+-------
+1. Install Python 3.10+ from python.org (tick "py launcher").
+2. Unzip, then double-click chat-windows.bat  (or demo-windows.bat).
+   Or in a terminal in this folder:
+     py -m unittest discover -s tests
+     py -m piranha_host.cli --demo
+     py -m piranha_host.cli --chat
+     py -m piranha_host.cli --gguf qwen2.5-0.5b-q4_k_m.gguf --inspect

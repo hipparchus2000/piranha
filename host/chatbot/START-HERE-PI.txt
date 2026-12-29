@@ -1,0 +1,29 @@
+PIRANHA CHATBOT - HONEST STATUS (29 Dec 2026)
+=============================================
+This is a PROTOTYPE + SIMULATOR, not a finished chatbot.
+
+- The chat/demo runs a tiny SYNTHETIC model on the CPU simulator.
+  Output is demonstrator gibberish, NOT Qwen quality, NOT real answers.
+- No model file is included and none is downloaded.
+  `--gguf <file> --inspect` only parses a GGUF you supply (target class
+  Qwen2.5-0.5B / 1.5B Q4_K_M) and prints the weight-residency plan.
+- No FPGA board is needed for the simulator. The future hardware path
+  is a Tang Mega 138K over USB with weights resident in its DDR3;
+  that USB/DDR3 path is a stub, UNTESTED on hardware, and
+  `--backend usb` generate raises NotImplementedError by design.
+- Requirements: Python 3.10+ standard library only. Optional pyserial
+  only for the untested USB stub. No GPU, no account, no network.
+- Tokenizer is byte fallback, not Qwen BPE yet.
+
+RASPBERRY PI (Pi OS / Linux, 64-bit recommended)
+------------------------------------------------
+Tested on Linux x86_64 Python 3.12 (20/20 unit tests, demo + chat run);
+NOT yet tested on physical Pi hardware - same standard-library code,
+no compiled binaries, so it should run unchanged. Report if it does not.
+1. python3 --version   (need 3.10+; Pi OS ships it)
+2. tar xzf piranha-chatbot-pi-2026-12-29.tar.gz
+   cd piranha-chatbot-pi
+   ./chat-pi.sh        (or ./demo-pi.sh)
+   Or: python3 -m unittest discover -s tests
+       python3 -m piranha_host.cli --demo
+       python3 -m piranha_host.cli --chat
