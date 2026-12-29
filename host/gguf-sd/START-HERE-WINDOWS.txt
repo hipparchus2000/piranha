@@ -1,0 +1,19 @@
+Piranha GGUF -> SD card tool (Windows)
+======================================
+Needs Python 3.9+ from python.org (tick "py launcher").
+Open Command Prompt in this folder, then:
+
+  py tool\piranha_sd.py convert model.gguf model.img --progress
+  py tool\piranha_sd.py verify model.img --gguf model.gguf
+
+Writing a card ERASES it from sector 0. Find the card's disk number
+in Disk Management (diskmgmt.msc) -- check the size twice -- then
+run Command Prompt as Administrator:
+
+  py tool\piranha_sd.py write-card model.img \\.\PhysicalDrive2 --yes-erase-card
+
+(Replace 2 with your card's number. Getting this wrong erases the
+wrong disk.) The tool verifies the image first and reads the card
+back byte-for-byte afterwards.
+
+Format and limits: SD-FORMAT.md. Overview: README.md.

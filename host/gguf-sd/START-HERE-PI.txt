@@ -1,0 +1,20 @@
+Piranha GGUF -> SD card tool (Raspberry Pi / Linux)
+===================================================
+Needs only python3 (already on Raspberry Pi OS). In this folder:
+
+  python3 tool/piranha_sd.py convert model.gguf model.img --progress
+  python3 tool/piranha_sd.py verify model.img --gguf model.gguf
+
+Conversion is pure Python and slow on a Pi (~1M weights/s on a PC;
+a 135M model took 2m13s there). Convert on the PC if you can;
+verify and card-writing are fine on the Pi.
+
+Writing a card ERASES it from sector 0. Identify it first:
+
+  lsblk        (check the size matches your card, e.g. /dev/sdb)
+  sudo python3 tool/piranha_sd.py write-card model.img /dev/sdb --yes-erase-card
+
+The tool refuses mounted devices, verifies the image first, and
+reads the card back byte-for-byte afterwards.
+
+Format and limits: SD-FORMAT.md. Overview: README.md.
